@@ -7,7 +7,7 @@
 </nav>
 
 <div class="alert alert-primary">
-	Diese Übersetzung basiert auf dem Commit <a href="https://github.com/GrapheneOS/grapheneos.org/blob/0281f74926f892215c59294be0a75c473df3b19b/static/install/web.html">0281f74</a> vom 2026-10-10. Falls Sie Hinweise oder Verbesserungsvorschläge haben, dann <a href="contact.html">schreiben Sie uns gerne</a> oder arbeiten Sie mit uns auf <a href="https://github.com/dys2p/websites/blob/main/dys2p.com/grapheneos-install-web/de.md">GitHub</a> an dieser Übersetzung.
+	Diese Übersetzung basiert auf dem Commit <a href="https://github.com/GrapheneOS/grapheneos.org/blob/51b4d0ce36b280436624a8a118e1cdfb32ff5d8b/static/install/web.html">51b4d0c</a> vom 2026-12-11. Falls Sie Hinweise oder Verbesserungsvorschläge haben, dann <a href="contact.html">schreiben Sie uns gerne</a> oder arbeiten Sie mit uns auf <a href="https://github.com/dys2p/websites/blob/main/dys2p.com/grapheneos-install-web/de.md">GitHub</a> an dieser Übersetzung.
 </div>
 
 <!--
@@ -117,9 +117,9 @@ Offiziell unterstützte Betriebssysteme für die Web-Installationsmethode:
 
 * Windows 10
 * Windows 11
-* macOS Sonoma (14)
 * macOS Sequoia (15)
 * macOS Tahoe (26)
+* macOS Golden Gate (27)
 * Arch Linux
 * Debian 12 (Bookworm)
 * Debian 13 (Trixie)
@@ -260,6 +260,10 @@ Die letzte Bootphase der Firmware vor dem Betriebssystem ist für die Verifizier
 
 Beim Laden eines alternativen Betriebssystems zeigt das Gerät beim Booten einen gelben Hinweis mit der ID des alternativen Betriebssystems an, die auf dem SHA256-Hashwert des öffentlichen Verified-Boot-Schlüssels basiert. Bei Pixels der 4. und 5. Generation werden nur die ersten 32 Bit des Hashwerts angezeigt, sodass Sie diesen Ansatz nicht verwenden können. Bei Pixels ab der 6. Generation wird der vollständige Hashwert angezeigt, den Sie mit dem offiziellen, von GrapheneOS verifizierten Boot-Key-Hashwert vergleichen können:
 
+* Pixel 11 Pro Fold: `a9c30aad5ed07dbc8b0b0d2acba0285c511bdc86830ab78d49334fcfd15ad43a`
+* Pixel 11 Pro XL: `304c28314919ed32bf0aaccbe20b1c4ab88f5a46b3585ee09825946c8e74ef24`
+* Pixel 11 Pro: `56593d128a1b547b22f325ac8c032cfc14defaaf60d27d5fcf002496a8e80d14`
+* Pixel 11: `3d107a0d540a4bc50c2f20835138d00b7e9738ad29b09c95d9a26f18e8a8aeb1`
 * Pixel 10a: `d8f879d10419eddc9fcda6280718be763f6bf12299e1f72df3ea8ad8a8eb7f80`
 * Pixel 10 Pro Fold: `55a2d44103e56d5ec65496399c417987ba77730e6488fc60ba058d09fc3caee3`
 * Pixel 10 Pro XL: `141d7fc32af7958a416f2661b37cf6f27bfb376fb5ce616aeaa27a82c7a04f74`
