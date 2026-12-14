@@ -72,6 +72,10 @@ Jedes Gerät mit Android 13 oder höher kann die Auditor-App ausführen und sie 
 * Google Pixel 10 Pro XL
 * Google Pixel 10 Pro Fold
 * Google Pixel 10a
+* Google Pixel 11
+* Google Pixel 11 Pro
+* Google Pixel 11 Pro XL
+* Google Pixel 11 Pro Fold
 
 Die folgenden Geräte bieten ein Hardware-Sicherheitsmodul (HSM) mit StrongBox-Unterstützung, das von Auditor unterstützt wird:
 
@@ -96,6 +100,10 @@ Die folgenden Geräte bieten ein Hardware-Sicherheitsmodul (HSM) mit StrongBox-U
 * Google Pixel 10 Pro XL
 * Google Pixel 10 Pro Fold
 * Google Pixel 10a
+* Google Pixel 11
+* Google Pixel 11 Pro
+* Google Pixel 11 Pro XL
+* Google Pixel 11 Pro Fold
 
 Die folgenden Geräte unterstützen die Attest-Key-Funktion zur Erzeugung eines paarungsspezifischen Signierschlüssels für die Attestierung:
 
@@ -120,6 +128,10 @@ Die folgenden Geräte unterstützen die Attest-Key-Funktion zur Erzeugung eines 
 * Google Pixel 10 Pro XL
 * Google Pixel 10 Pro Fold
 * Google Pixel 10a
+* Google Pixel 11
+* Google Pixel 11 Pro
+* Google Pixel 11 Pro XL
+* Google Pixel 11 Pro Fold
 
 Die Auditor-App unterstützt auch die Überprüfung von alternativen Betriebssystemen auf unterstützten Geräten. Sie kann [GrapheneOS](https://grapheneos.org/) auf den folgenden Geräten überprüfen:
 
@@ -144,6 +156,10 @@ Die Auditor-App unterstützt auch die Überprüfung von alternativen Betriebssys
 * Google Pixel 10 Pro XL
 * Google Pixel 10 Pro Fold
 * Google Pixel 10a
+* Google Pixel 11
+* Google Pixel 11 Pro
+* Google Pixel 11 Pro XL
+* Google Pixel 11 Pro Fold
 
 Bei alternativen Betriebssystemen muss der Verified-Boot-Schlüssel in der Auditor-App bzw. dem Attestierungsserver enthalten sein. Die App und der Dienst zeigen den Namen des Betriebssystems an, das auf dem Gerät verifiziert wird. Leider bieten die meisten alternativen Betriebssysteme keine Unterstützung für vollständig verifiziertes Booten und die meisten Geräte unterstützen die Verwendung von verifiziertem Booten mit einem benutzerdefinierten Schlüssel nicht. Die App ist außerdem davon abhängig, dass das Betriebssystem das grundlegende Sicherheitsmodell für Erweiterungen über die grundlegende hardwarebasierte Attestierungsunterstützung hinaus beibehält.
 
