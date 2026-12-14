@@ -7,7 +7,7 @@
 </nav>
 
 <div class="alert alert-primary">
-	Diese Übersetzung basiert auf dem Commit <a href="https://github.com/GrapheneOS/grapheneos.org/blob/0281f74926f892215c59294be0a75c473df3b19b/static/install/cli.html">0281f74</a> vom 2026-10-10. Falls Sie Hinweise oder Verbesserungsvorschläge haben, dann <a href="contact.html">schreiben Sie uns gerne</a> oder arbeiten Sie mit uns auf <a href="https://github.com/dys2p/websites/blob/main/dys2p.com/grapheneos-install-cli/de.md">GitHub</a> an dieser Übersetzung.
+	Diese Übersetzung basiert auf dem Commit <a href="https://github.com/GrapheneOS/grapheneos.org/blob/f4f8094ed6e49edc81b37b232e09eeba280fcc51/static/install/cli.html">f4f8094</a> vom 2026-12-11. Falls Sie Hinweise oder Verbesserungsvorschläge haben, dann <a href="contact.html">schreiben Sie uns gerne</a> oder arbeiten Sie mit uns auf <a href="https://github.com/dys2p/websites/blob/main/dys2p.com/grapheneos-install-cli/de.md">GitHub</a> an dieser Übersetzung.
 </div>
 
 <!--
@@ -141,9 +141,9 @@ Offiziell unterstützte Betriebssysteme für die Installationsmethode per Komman
 
 * Windows 10
 * Windows 11
-* macOS Sonoma (14)
 * macOS Sequoia (15)
 * macOS Tahoe (26)
+* macOS Golden Gate (27)
 * Arch Linux
 * Debian 12 (Bookworm)
 * Debian 13 (Trixie)
@@ -182,7 +182,7 @@ Verwenden Sie für den gesamten Installationsvorgang das gleiche Terminal. Wenn 
 
 Führen Sie unter Windows den folgenden Befehl aus, um das veraltete curl-Alias der PowerShell für die aktuelle Shell zu entfernen, damit Sie `curl` statt `curl.exe` verwenden können:
 
-    Remove-Item Alias:Curl
+    if (Test-Path Alias:curl) { Remove-Item Alias:curl }
 
 <h2 id="obtaining-fastboot">fastboot beschaffen</h2>
 
@@ -201,21 +201,18 @@ Wenn Ihr Betriebssystem keine brauchbare Version von fastboot enthält, können 
 Zum Herunterladen, Verifizieren und Entpacken der Standalone Platform Tools unter Debian und Ubuntu:
 
 	sudo apt install libarchive-tools
-	curl -O https://dl.google.com/android/repository/platform-tools_r35.0.2-linux.zip
-	echo 'acfdcccb123a8718c46c46c059b2f621140194e5ec1ac9d81715be3d6ab6cd0a platform-tools_r35.0.2-linux.zip' | sha256sum -c
-	bsdtar xvf platform-tools_r35.0.2-linux.zip
+	curl -fO https://dl.google.com/android/repository/platform-tools_r37.0.3-linux.zip
+	echo '214548146cadb2ca3508143d8a1d4be4c59de5bb837253e3ede89ed74cf450d1 platform-tools_r37.0.3-linux.zip' | sha256sum -c && bsdtar xvf platform-tools_r37.0.3-linux.zip
 
 Zum Herunterladen, Verifizieren und Entpacken der Standalone Platform Tools unter macOS:
 
-	curl -O https://dl.google.com/android/repository/platform-tools_r35.0.2-darwin.zip
-	echo 'SHA256 (platform-tools_r35.0.2-darwin.zip) = 1820078db90bf21628d257ff052528af1c61bb48f754b3555648f5652fa35d78' | shasum -c
-	tar xvf platform-tools_r35.0.2-darwin.zip
+	curl -fO https://dl.google.com/android/repository/platform-tools_r37.0.3-darwin.zip
+	echo 'SHA256 (platform-tools_r37.0.3-darwin.zip) = df21339b9371fef9b19264404338dc686f59a88a1dce634b963da344909001d6' | shasum -c && tar xvf platform-tools_r37.0.3-darwin.zip
 
 Zum Herunterladen, Verifizieren und Entpacken der Standalone Platform Tools unter Windows:
 
-	curl -O https://dl.google.com/android/repository/platform-tools_r35.0.2-win.zip
-	(Get-FileHash platform-tools_r35.0.2-win.zip).hash -eq "2975a3eac0b19182748d64195375ad056986561d994fffbdc64332a516300bb9"
-	tar xvf platform-tools_r35.0.2-win.zip
+	curl -fO https://dl.google.com/android/repository/platform-tools_r37.0.3-win.zip
+	if ((Get-FileHash platform-tools_r37.0.3-win.zip).hash -eq "89d108360a3bf2924d3bea837239edaccc22fd6ff5befd3787c4348a9fe4f09d") { tar xvf platform-tools_r37.0.3-win.zip } else { throw "platform-tools SHA-256 verification failed" }
 	
 Als Nächstes fügen Sie die Tools zu Ihrem `PATH` in der aktuellen Shell hinzu, sodass sie ohne Angabe des Dateipfads verwendet werden können, was die Verwendung durch das Flash-Skript ermöglicht.
 
@@ -235,7 +232,7 @@ Dies ändert nur den `PATH` für die aktuelle Shell und muss erneut durchgeführ
 
 Beispiel für die Ausgabe nach dem Ausführen der obigen Anweisungen für die Standalone Platform Tools:
 
-    fastboot version 35.0.2-12147458
+    fastboot version 37.0.3-16887417
     Installed as /home/username/platform-tools/fastboot
 
 <h2 id="flashing-as-non-root">Flash als Nicht-Root-Benutzer</h2>
@@ -308,27 +305,37 @@ Um mit dem Installationsprozess fortzufahren, müssen Sie die GrapheneOS Factory
 
 Sie können die Dateien entweder mit Ihrem Browser oder mit einem Befehl wie `curl` herunterladen. In der Regel ist es einfacher, die Kommandozeile zu verwenden, da Sie sie bereits für den Rest des Installationsprozesses nutzen. Daher verwendet diese Anleitung `curl`.
 
-Laden Sie [den öffentlichen Schlüssel der Factory Images (allowed_signers)](https://releases.grapheneos.org/allowed_signers) herunter, um die Factory Images zu verifizieren:
+Laden Sie [den öffentlichen Schlüssel der Factory Images (allowed_signers)](https://grapheneos.org/allowed_signers) herunter, um die Factory Images zu verifizieren:
 
-    curl -O https://releases.grapheneos.org/allowed_signers
+    curl -fO https://grapheneos.org/allowed_signers
 
-Das ist der Inhalt von `allowed_signers`:
-
-    contact@grapheneos.org ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIUg/m5CoP83b0rfSCzYSVA4cw4ir49io5GPoxbgxdJE
-
-Andere Stellen, an denen Sie den Signierschlüssel erhalten können:
+Die aktuelle Datei `allowed_signers` ist mit einem ed25519-Schlüssel signiert, der in der vorherigen Version von `allowed_signers` enthalten ist, die an folgenden Orten veröffentlicht wurde:
 <ul>
 <li><a href="https://bsky.app/profile/grapheneos.org/post/3kleyygkptm2x">Bluesky</a></li>
 <li><a href="https://x.com/GrapheneOS/status/1757758688952009209">X</a></li>
-<li><a href="https://github.com/GrapheneOS/releases.grapheneos.org/blob/main/static/allowed_signers">GitHub</a></li>
+<li><a href="https://grapheneos.social/@GrapheneOS/111930136612768280">Mastodon</a></li>
 </ul>
 
-Wenn der aktuelle Signierschlüssel ersetzt wird, wird der neue Schlüssel mit diesem signiert.
+Laden Sie die Signatur für die aktuelle Datei `allowed_signers` herunter:
 
-Laden Sie die Factory Images für das Gerät von der [Unterseite „Releases“](https://grapheneos.org/releases) herunter. Um zum Beispiel die `VERSION`-Version für ein Gerät mit dem Codenamen `DEVICE_NAME` herunterzuladen:
+    curl -fO https://grapheneos.org/allowed_signers.ed25519.sig
 
-    curl -O https://releases.grapheneos.org/DEVICE_NAME-install-VERSION.zip
-    curl -O https://releases.grapheneos.org/DEVICE_NAME-install-VERSION.zip.sig
+Ersetzen Sie `previous allowed_signers content` durch die vollständige Zeile mit den Unterzeichnern aus einem der obigen Beiträge und überprüfen Sie anschließend die aktuelle Datei.
+
+Unter Linux und macOS:
+
+    echo "previous allowed_signers content" > allowed_signers.ed25519
+    ssh-keygen -Y verify -f allowed_signers.ed25519 -I contact@grapheneos.org -n "allowed signers" -s allowed_signers.ed25519.sig < allowed_signers
+
+Unter Windows:
+
+    Set-Content -Path allowed_signers.ed25519 -Encoding ascii -Value 'previous allowed_signers content'
+    Start-Process -Wait -NoNewWindow -RedirectStandardInput allowed_signers ssh-keygen -ArgumentList '-Y verify -f allowed_signers.ed25519 -I contact@grapheneos.org -n "allowed signers" -s allowed_signers.ed25519.sig'
+
+Laden Sie die Factory Images für das Gerät von der [Unterseite „Releases“](https://grapheneos.org/releases) herunter. Um zum Beispiel die Version `VERSION` für ein Gerät mit dem Codenamen `DEVICE_NAME` herunterzuladen:
+
+    curl -fO https://releases.grapheneos.org/DEVICE_NAME-install-VERSION.zip
+    curl -fO https://releases.grapheneos.org/DEVICE_NAME-install-VERSION.zip.sig
 
 Überprüfen Sie anschließend die Images anhand der Signatur.
 
@@ -338,11 +345,11 @@ Unter Linux und macOS:
 
 Unter Windows:
 
-    cmd /c 'ssh-keygen -Y verify -f allowed_signers -I contact@grapheneos.org -n "factory images" -s DEVICE_NAME-install-VERSION.zip.sig < DEVICE_NAME-install-VERSION.zip'
+    Start-Process -Wait -NoNewWindow -RedirectStandardInput DEVICE_NAME-install-VERSION.zip ssh-keygen -ArgumentList '-Y verify -f allowed_signers -I contact@grapheneos.org -n "factory images" -s DEVICE_NAME-install-VERSION.zip.sig'
 
 Wenn die Überprüfung erfolgreich war, wird die folgende Ausgabe angezeigt:
 
-    Good "factory images" signature for contact@grapheneos.org with ED25519 key SHA256:AhgHif0mei+9aNyKLfMZBh2yptHdw/aN7Tlh/j2eFwM
+    Good "factory images" signature for contact@grapheneos.org with ECDSA key SHA256:76bgcCAUVFSZK6VuQm/f1VyzoXGATL7R9ib+b8RIzDc
 
 <h2 id="flashing-factory-images">Factory Images flashen</h2>
 
@@ -416,6 +423,10 @@ Die letzte Bootphase der Firmware vor dem Betriebssystem ist für die Verifizier
 
 Beim Laden eines alternativen Betriebssystems zeigt das Gerät beim Booten einen gelben Hinweis mit der ID des alternativen Betriebssystems an, die auf dem SHA256-Hashwert des öffentlichen Verified-Boot-Schlüssels basiert. Bei Pixels der 4. und 5. Generation werden nur die ersten 32 Bit des Hashwerts angezeigt, sodass Sie diesen Ansatz nicht verwenden können. Bei Pixels ab der 6. Generation wird der vollständige Hashwert angezeigt, den Sie mit dem offiziellen, von GrapheneOS verifizierten Boot-Key-Hashwert vergleichen können:
 
+* Pixel 11 Pro Fold: `a9c30aad5ed07dbc8b0b0d2acba0285c511bdc86830ab78d49334fcfd15ad43a`
+* Pixel 11 Pro XL: `304c28314919ed32bf0aaccbe20b1c4ab88f5a46b3585ee09825946c8e74ef24`
+* Pixel 11 Pro: `56593d128a1b547b22f325ac8c032cfc14defaaf60d27d5fcf002496a8e80d14`
+* Pixel 11: `3d107a0d540a4bc50c2f20835138d00b7e9738ad29b09c95d9a26f18e8a8aeb1`
 * Pixel 10a: `d8f879d10419eddc9fcda6280718be763f6bf12299e1f72df3ea8ad8a8eb7f80`
 * Pixel 10 Pro Fold: `55a2d44103e56d5ec65496399c417987ba77730e6488fc60ba058d09fc3caee3`
 * Pixel 10 Pro XL: `141d7fc32af7958a416f2661b37cf6f27bfb376fb5ce616aeaa27a82c7a04f74`
